@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  project-a:
+    build:
+      context: .
+      dockerfile: apps/Dockerfile
+      args:
+        - BRAND_CODE=project-a
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  project-b:
+    build:
+      context: .
+      dockerfile: apps/Dockerfile
+      args:
+        - BRAND_CODE=project-b
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  project-c:
+    build:
+      context: .
+      dockerfile: apps/Dockerfile
+      args:
+        - BRAND_CODE=project-c
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  # Optional: Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - project-a
+      - project-b
+      - project-c
+    restart: unless-stopped
+    profiles:
+      - with-proxy
