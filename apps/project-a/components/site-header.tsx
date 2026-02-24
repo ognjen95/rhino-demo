@@ -2,7 +2,6 @@
 
 import { Header } from '@repo/ui/header';
 import { Badge } from '@repo/ui/badge';
-import { Button } from '@repo/ui/button';
 import { ShoppingBag, LogIn, LogOut, User } from 'lucide-react';
 import { useAuthContext } from '@repo/services/context';
 import type { BrandConfig, JurisdictionConfig } from '@repo/types';

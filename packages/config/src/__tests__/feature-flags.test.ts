@@ -1,5 +1,4 @@
 import { getFeatureFlags, isFeatureEnabled } from '../feature-flags';
-import type { BrandCode, JurisdictionCode } from '@repo/types';
 
 describe('Feature Flags', () => {
   describe('getFeatureFlags', () => {

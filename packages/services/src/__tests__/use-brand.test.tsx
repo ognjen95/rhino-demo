@@ -1,4 +1,3 @@
-import React from 'react';
 import { renderHook, act } from '@testing-library/react';
 import { useBrand } from '../hooks/use-brand';
 import type { BrandConfig, FeatureFlags } from '@repo/types';

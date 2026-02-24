@@ -1,10 +1,10 @@
 import React from 'react';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { ModalQueueProvider, useModalQueueContext } from '../modal-queue-provider';
 
 // Test component to interact with the modal queue
 function TestComponent() {
-  const { addModal, removeModal, clearQueue } = useModalQueueContext();
+  const { addModal, clearQueue } = useModalQueueContext();
 
   return (
     <div>
