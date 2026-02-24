@@ -12,9 +12,9 @@ jest.mock('@repo/services/context', () => ({
   }),
 }));
 
-const mockBrandOgiCasino: BrandConfig = {
-  code: 'ogi-casino',
-  name: 'Ogi Casino',
+const mockBrandProjectA: BrandConfig = {
+  code: 'project-a',
+  name: 'Project A',
   tagline: 'Play and Win',
   logoUrl: '/logo.png',
   theme: {
@@ -39,7 +39,7 @@ const mockBrandOgiCasino: BrandConfig = {
     thumbnailCount: 1,
     titlePosition: 'top-left',
   },
-  buttonAlert: 'Hello from Ogi Casino',
+  buttonAlert: 'Hello from Project A',
   features: {
     showResponsibleGambling: true,
     enableLiveChat: true,
@@ -47,9 +47,9 @@ const mockBrandOgiCasino: BrandConfig = {
   },
 };
 
-const mockBrandOggySportsbook: BrandConfig = {
-  code: 'oggy-sportsbook',
-  name: 'Oggy Sportsbook',
+const mockBrandProjectB: BrandConfig = {
+  code: 'project-b',
+  name: 'Project B',
   tagline: 'Bet on Sports',
   logoUrl: '/logo-sports.png',
   theme: {
@@ -74,7 +74,7 @@ const mockBrandOggySportsbook: BrandConfig = {
     thumbnailCount: 2,
     titlePosition: 'bottom-center',
   },
-  buttonAlert: 'Hello from Oggy Sportsbook',
+  buttonAlert: 'Hello from Project B',
   features: {
     showResponsibleGambling: false,
     enableLiveChat: false,
@@ -105,35 +105,35 @@ const mockJurisdiction: JurisdictionConfig = {
 
 describe('SiteHeader', () => {
   describe('brand-specific rendering', () => {
-    it('renders brand name for ogi-casino', () => {
+    it('renders brand name for project-a', () => {
       render(
         <SiteHeader
           market="en"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
 
-      expect(screen.getByText('Ogi Casino')).toBeInTheDocument();
+      expect(screen.getByText('Project A')).toBeInTheDocument();
     });
 
-    it('renders brand name for oggy-sportsbook', () => {
+    it('renders brand name for project-b', () => {
       render(
         <SiteHeader
           market="en"
-          brand={mockBrandOggySportsbook}
+          brand={mockBrandProjectB}
           jurisdiction={mockJurisdiction}
         />
       );
 
-      expect(screen.getByText('Oggy Sportsbook')).toBeInTheDocument();
+      expect(screen.getByText('Project B')).toBeInTheDocument();
     });
 
     it('renders jurisdiction badge', () => {
       render(
         <SiteHeader
           market="en"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -147,7 +147,7 @@ describe('SiteHeader', () => {
       render(
         <SiteHeader
           market="us"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -160,7 +160,7 @@ describe('SiteHeader', () => {
       render(
         <SiteHeader
           market="en"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -172,7 +172,7 @@ describe('SiteHeader', () => {
       render(
         <SiteHeader
           market="ca"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -187,7 +187,7 @@ describe('SiteHeader', () => {
       const { container } = render(
         <SiteHeader
           market="en"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -200,7 +200,7 @@ describe('SiteHeader', () => {
       const { container } = render(
         <SiteHeader
           market="en"
-          brand={mockBrandOggySportsbook}
+          brand={mockBrandProjectB}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -213,7 +213,7 @@ describe('SiteHeader', () => {
       render(
         <SiteHeader
           market="en"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -230,7 +230,7 @@ describe('SiteHeader', () => {
       render(
         <SiteHeader
           market="en"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
@@ -243,7 +243,7 @@ describe('SiteHeader', () => {
       render(
         <SiteHeader
           market="ca"
-          brand={mockBrandOgiCasino}
+          brand={mockBrandProjectA}
           jurisdiction={mockJurisdiction}
         />
       );
